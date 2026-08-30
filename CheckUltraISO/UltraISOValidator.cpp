@@ -156,6 +156,7 @@ void validate()
     int len_data = 52413;
     int i = 0;
     int index = 0;
+    bool key_check_matched = false;
     do
     {
 
@@ -165,6 +166,7 @@ void validate()
         {
             if (result >= 0)
             {
+                key_check_matched = true;
                 flag -= 2;
                 if (flag == 0)
                 {
@@ -194,7 +196,7 @@ void validate()
     hasher.upperStr(const_cast<char*>(check_data_md5.c_str()));
     std::cout << "key check data md5: " << check_data_md5 << std::endl;
 
-    if (flag == 0)
+    if (flag == 0 && key_check_matched)
     {
         std::cout << "correct registration!" << std::endl;
     }
