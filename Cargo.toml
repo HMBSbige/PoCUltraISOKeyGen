@@ -10,6 +10,11 @@ path = "src/main.rs"
 
 [dependencies]
 clap = { version = "4", features = ["derive"] }
+cudarc = {
+    version = "0.19.9",
+    default-features = false,
+    features = ["std", "driver", "dynamic-loading", "nvrtc", "cuda-12090"]
+}
 getrandom = "0.4"
 md-5 = "0.11"
 
